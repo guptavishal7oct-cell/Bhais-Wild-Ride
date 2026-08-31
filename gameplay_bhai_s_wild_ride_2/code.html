@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bhai's Wild Ride - Gameplay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#313030",
+                      "surface-container-low": "#1a1c1c",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "on-primary-fixed-variant": "#930100",
+                      "primary-container": "#ff5540",
+                      "on-error-container": "#ffdad6",
+                      "primary-fixed": "#ffdad4",
+                      "outline-variant": "#603e39",
+                      "secondary-container": "#ffdb3c",
+                      "on-secondary-container": "#725f00",
+                      "surface-container-high": "#282a2b",
+                      "on-primary": "#690100",
+                      "inverse-primary": "#c00100",
+                      "surface-bright": "#38393a",
+                      "tertiary-container": "#929090",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "secondary-fixed": "#ffe16d",
+                      "surface-container-highest": "#333535",
+                      "inverse-surface": "#e2e2e2",
+                      "background": "#121414",
+                      "secondary-fixed-dim": "#e9c400",
+                      "inverse-on-surface": "#2f3131",
+                      "surface-tint": "#ffb4a8",
+                      "error-container": "#93000a",
+                      "secondary": "#fff9ef",
+                      "on-primary-container": "#5c0000",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "on-secondary": "#3a3000",
+                      "on-primary-fixed": "#410000",
+                      "primary-fixed-dim": "#ffb4a8",
+                      "on-surface": "#e2e2e2",
+                      "tertiary": "#c8c6c5",
+                      "on-secondary-fixed-variant": "#544600",
+                      "outline": "#b18780",
+                      "surface-container-lowest": "#0c0f0f",
+                      "on-background": "#e2e2e2",
+                      "primary": "#ffb4a8",
+                      "on-secondary-fixed": "#221b00",
+                      "surface-container": "#1e2020",
+                      "surface-dim": "#121414",
+                      "on-surface-variant": "#ebbbb4",
+                      "surface": "#121414",
+                      "surface-variant": "#333535",
+                      "on-error": "#690005",
+                      "on-tertiary-container": "#2a2a2a",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#e5e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1.5rem",
+                      "stack-md": "1rem",
+                      "stack-sm": "0.5rem",
+                      "stack-lg": "2rem",
+                      "edge-margin": "clamp(1rem, 5vw, 4rem)",
+                      "stack-xs": "0.25rem"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Archivo Narrow"
+                      ],
+                      "subheading": [
+                              "Space Grotesk"
+                      ],
+                      "label-bold": [
+                              "Space Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Anton"
+                      ],
+                      "headline-lg-mobile": [
+                              "Anton"
+                      ],
+                      "body-lg": [
+                              "Archivo Narrow"
+                      ],
+                      "display-hero": [
+                              "Anton"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "subheading": [
+                              "20px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-bold": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "26px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-hero": [
+                              "96px",
+                              {
+                                      "lineHeight": "90px",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .parallax-bg {
+            background-repeat: repeat-y;
+            animation: scrollBackground 2s linear infinite;
+            background-size: cover;
+            background-position: center bottom;
+        }
+
+        @keyframes scrollBackground {
+            from { background-position: center 0; }
+            to { background-position: center 100%; }
+        }
+
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        .hud-shadow {
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.8), -1px -1px 0 rgba(0,0,0,0.8), 1px -1px 0 rgba(0,0,0,0.8), -1px 1px 0 rgba(0,0,0,0.8), 1px 1px 0 rgba(0,0,0,0.8);
+        }
+        
+        .deer-obstacle {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            transition: top 0.05s linear;
+            z-index: 20;
+            filter: drop-shadow(0px 10px 10px rgba(0,0,0,0.8));
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-lg h-screen w-screen overflow-hidden flex flex-col relative select-none touch-none">
+<!-- Top Navigation / HUD (Predicted Component Integration) -->
+<header class="bg-background/80 dark:bg-background/80 font-headline-lg-mobile text-headline-lg-mobile uppercase text-primary drop-shadow-[2px_2px_0px_#ffdb3c] fixed top-0 w-full z-50 border-b-2 border-primary shadow-[4px_4px_0px_0px_rgba(255,180,168,0.5)] flex justify-between items-center px-gutter py-stack-sm w-full">
+<button aria-label="Menu" class="text-on-surface-variant hover:scale-105 hover:brightness-110 transition-all active:scale-95 duration-75 p-2" onclick="toggleOverlay('menu-overlay')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary drop-shadow-[2px_2px_0px_#ffdb3c]">BHAI'S WILD RIDE</h1>
+<button aria-label="Settings" class="text-on-surface-variant hover:scale-105 hover:brightness-110 transition-all active:scale-95 duration-75 p-2" onclick="toggleOverlay('settings-overlay')">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Game Canvas -->
+<main class="flex-grow relative w-full h-full overflow-hidden flex justify-center items-center">
+<!-- Parallax Background -->
+<div class="absolute inset-0 w-full h-full parallax-bg" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLtkk7JGzYoeovnlv_J9YfNUcLKS4P5ac3Z1s_fP0Id8HLG-Ocn8oRhmsNax7pqjda2fmDC0JE008ObMuBc8oi0DhxbIDLjU12_tpmx6A9HhhoDihGulF0X5yDmCLlHnADeBDVNBkY09sah4K2GAlbH7F78-9rge5uK3Bh7v58xlL-oVy8ZUm7bG8FwViKVgrVNk-h7OW876feiyEywHWOG_8wWjillXBYnK6SHUBpyBdQYhbrcLPShDO0SY'); opacity: 0.8;"></div>
+<!-- Game HUD overlay -->
+<div class="absolute top-[80px] left-0 w-full px-gutter flex justify-between items-start z-40 pointer-events-none">
+<!-- Life Bar -->
+<div class="flex flex-col gap-2">
+<span class="font-subheading text-subheading text-secondary-container uppercase hud-shadow tracking-wider">LIVES</span>
+<div class="flex gap-1" id="life-container">
+<!-- Lives populated by JS -->
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg] life-pip"></div>
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg] life-pip"></div>
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg] life-pip"></div>
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg] life-pip"></div>
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg] life-pip"></div>
+</div>
+</div>
+<!-- Score -->
+<div class="flex flex-col items-end gap-1">
+<span class="font-subheading text-subheading text-secondary-container uppercase hud-shadow tracking-wider">SCORE</span>
+<span class="font-display-hero text-[64px] text-secondary-container drop-shadow-[4px_4px_0px_#ff5540] leading-none" id="score-display">00000</span>
+</div>
+</div>
+<!-- Missed Deers Alert -->
+<div class="absolute top-[160px] left-1/2 transform -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-300" id="miss-alert">
+<div class="bg-surface-container-high/90 border-2 border-primary-container px-4 py-2 rounded-lg flex items-center gap-2 shadow-[0_0_20px_rgba(255,85,64,0.5)]">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-label-bold text-label-bold text-primary-container uppercase">DEERS MISSED: <span id="miss-count">0</span>/5</span>
+</div>
+</div>
+<!-- Game Area constraints -->
+<div class="relative w-full max-w-[600px] h-full" id="game-area">
+<!-- Obstacles Container -->
+<div class="absolute inset-0 w-full h-full overflow-hidden" id="obstacles-container">
+</div>
+<!-- Hero Car -->
+<div class="absolute bottom-[20px] left-1/2 transform -translate-x-1/2 w-48 h-48 transition-all duration-100 ease-out z-30" id="hero-car">
+<img alt="Hero Car" class="w-full h-full object-contain filter drop-shadow-[0_15px_15px_rgba(0,0,0,0.9)]" src="https://lh3.googleusercontent.com/aida/AP1WRLsA1cwVXu6FSNafZx8Ngd6Pr894M00HXTPGHNkom84JJs4lt1R6qsyh4YVd0vud24bwI-wpExKQptIVzzd7EuuLdboMbLkKcCN3ofyKBTDfbVPXA-0WC6xIeEaBTD_TAYqFL9LuQ3jYDA4EnpL3RZwZFuUfmL1s4DL1mAcC4vax6mLmEF2E8GGi8JZ60K1rBWTBuhlC9exVRUG0kMKhhltC_LpprL0C-7sHBO8otaRLC6vyHMT-db1AsyYt"/>
+<!-- Headlight glow effect -->
+<div class="absolute -top-10 left-1/2 transform -translate-x-1/2 w-[200%] h-32 bg-gradient-to-t from-secondary-fixed-dim/40 to-transparent opacity-60 rounded-full blur-md mix-blend-screen pointer-events-none"></div>
+</div>
+</div>
+<!-- Controls (Mobile/Touch Overlay) -->
+<div class="absolute bottom-0 left-0 w-full h-full flex z-40">
+<div class="w-1/2 h-full opacity-0 hover:opacity-10 flex items-end justify-start p-8" id="btn-left">
+<div class="w-32 h-32 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-background">arrow_left</span>
+</div>
+</div>
+<div class="w-1/2 h-full opacity-0 hover:opacity-10 flex items-end justify-end p-8" id="btn-right">
+<div class="w-32 h-32 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-background">arrow_right</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Game Over Overlay -->
+<div class="fixed inset-0 bg-background/95 z-[100] hidden flex-col items-center justify-center p-gutter backdrop-blur-sm" id="game-over-overlay">
+<h2 class="font-display-hero text-[80px] md:text-display-hero text-primary-container text-center uppercase tracking-tighter drop-shadow-[0_0_20px_rgba(255,85,64,0.8)] mb-4">GAME OVER</h2>
+<p class="font-subheading text-subheading text-on-surface-variant mb-8 text-center uppercase">YOU MISSED TOO MANY TARGETS</p>
+<div class="bg-surface-container-high border-2 border-outline-variant p-6 rounded-lg w-full max-w-sm mb-8 shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+<div class="flex justify-between items-center border-b border-surface-variant pb-4 mb-4">
+<span class="font-label-bold text-label-bold text-tertiary-fixed-dim uppercase">FINAL SCORE</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary-container" id="final-score">00000</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-bold text-label-bold text-tertiary-fixed-dim uppercase">HITS</span>
+<span class="font-subheading text-subheading text-primary-container" id="final-hits">0</span>
+</div>
+</div>
+<button class="bg-primary-container border-2 border-secondary-container text-on-primary-container font-headline-lg-mobile text-headline-lg-mobile uppercase px-12 py-4 skew-x-[-12deg] shadow-[8px_8px_0px_0px_#ffdb3c] hover:translate-y-1 hover:shadow-[4px_4px_0px_0px_#ffdb3c] transition-all active:translate-y-2 active:shadow-none" onclick="restartGame()">
+<div class="skew-x-[12deg] flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">replay</span>
+                RIDE AGAIN
+            </div>
+</button>
+</div>
+<!-- Menu Overlay -->
+<div class="fixed inset-0 bg-background/90 z-[70] hidden flex-col items-center justify-center backdrop-blur-md" id="menu-overlay">
+<div class="bg-surface-container-high border-4 border-primary-container p-8 shadow-[0_0_40px_rgba(255,85,64,0.3)] max-w-md w-full mx-gutter">
+<h2 class="font-headline-lg text-headline-lg text-primary text-center uppercase mb-8 border-b-2 border-outline-variant pb-4">PAUSED</h2>
+<div class="flex flex-col gap-4">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-subheading text-subheading uppercase py-4 hover:bg-primary-container hover:text-on-primary-container transition-colors" onclick="toggleOverlay('menu-overlay')">RESUME</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-subheading text-subheading uppercase py-4 hover:bg-primary-container hover:text-on-primary-container transition-colors" onclick="restartGame()">RESTART</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-subheading text-subheading uppercase py-4 hover:bg-primary-container hover:text-on-primary-container transition-colors">QUIT TO GARAGE</button>
+</div>
+</div>
+</div>
+<!-- Basic Interaction Logic -->
+<script>
+        let gameLoop;
+        let score = 0;
+        let hits = 0;
+        let lives = 5;
+        let isGameOver = false;
+        let isPaused = false;
+        
+        const car = document.getElementById('hero-car');
+        let carPos = 50; // percentage
+        
+        const obstaclesContainer = document.getElementById('obstacles-container');
+        const scoreDisplay = document.getElementById('score-display');
+        const lifePips = document.querySelectorAll('.life-pip');
+        
+        const DEER_IMG = 'https://lh3.googleusercontent.com/aida/AP1WRLvEQ3Tsj9NRIJCvuJFRvh-cVs_4HWY8gHGmrfJlMXJG0Mq8-tQ18iOhRiZ3ALNMX3SGxJtiPYvCdx_sqHxF9BuTvAHOIx7xDXr3x-IMMYC93h6fj42yn9PR0LSrfMbHfKnvSe-Lp1P7LXq2Lith7NFWZZbG4FKRLMZ6IWpde89KYhD4819P6Bn3qOLyV-exU8h3A-em74BlEJCC8jb1BPl5FbxMmSQj9T-APx5F3WwbrDIL19aUhYfMV5U';
+        const LANES = [20, 50, 80]; // Left, Center, Right percentages
+        
+        let obstacles = [];
+        
+        function initGame() {
+            score = 0;
+            hits = 0;
+            lives = 5;
+            isGameOver = false;
+            carPos = 50;
+            obstacles = [];
+            
+            updateScoreDisplay();
+            updateLivesDisplay();
+            updateCarPos();
+            
+            obstaclesContainer.innerHTML = '';
+            
+            if (gameLoop) clearInterval(gameLoop);
+            gameLoop = setInterval(update, 50);
+            
+            // Spawn deer interval
+            setInterval(spawnDeer, 2000);
+        }
+
+        function toggleOverlay(id) {
+            const overlay = document.getElementById(id);
+            if (overlay.classList.contains('hidden')) {
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+                if (id === 'menu-overlay') isPaused = true;
+            } else {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+                if (id === 'menu-overlay') isPaused = false;
+            }
+        }
+
+        function restartGame() {
+            document.getElementById('game-over-overlay').classList.add('hidden');
+            document.getElementById('game-over-overlay').classList.remove('flex');
+            document.getElementById('menu-overlay').classList.add('hidden');
+            document.getElementById('menu-overlay').classList.remove('flex');
+            initGame();
+        }
+
+        // Steering controls
+        document.getElementById('btn-left').addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if(isGameOver || isPaused) return;
+            if(carPos > 20) carPos -= 30;
+            updateCarPos();
+        });
+        
+        document.getElementById('btn-right').addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if(isGameOver || isPaused) return;
+            if(carPos < 80) carPos += 30;
+            updateCarPos();
+        });
+
+        // Mouse controls for desktop testing
+        document.getElementById('btn-left').addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            if(isGameOver || isPaused) return;
+            if(carPos > 20) carPos -= 30;
+            updateCarPos();
+        });
+        
+        document.getElementById('btn-right').addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            if(isGameOver || isPaused) return;
+            if(carPos < 80) carPos += 30;
+            updateCarPos();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if(isGameOver || isPaused) return;
+            if(e.key === 'ArrowLeft' && carPos > 20) {
+                carPos -= 30;
+                updateCarPos();
+                car.style.transform = `translateX(-50%) rotate(-5deg)`;
+            }
+            if(e.key === 'ArrowRight' && carPos < 80) {
+                carPos += 30;
+                updateCarPos();
+                car.style.transform = `translateX(-50%) rotate(5deg)`;
+            }
+        });
+
+        document.addEventListener('keyup', () => {
+             car.style.transform = `translateX(-50%) rotate(0deg)`;
+        });
+
+        function updateCarPos() {
+            car.style.left = `${carPos}%`;
+        }
+        
+        function spawnDeer() {
+            if (isGameOver || isPaused) return;
+            
+            const lane = LANES[Math.floor(Math.random() * LANES.length)];
+            const deer = document.createElement('img');
+            deer.src = DEER_IMG;
+            deer.className = 'deer-obstacle';
+            deer.style.left = `calc(${lane}% - 40px)`;
+            deer.style.top = '-100px';
+            
+            obstaclesContainer.appendChild(deer);
+            
+            obstacles.push({
+                element: deer,
+                y: -100,
+                lane: lane,
+                hit: false
+            });
+        }
+        
+        function update() {
+            if (isGameOver || isPaused) return;
+            
+            const gameAreaHeight = document.getElementById('game-area').offsetHeight;
+            const carRect = car.getBoundingClientRect();
+            
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                let obs = obstacles[i];
+                obs.y += 10; // Speed
+                obs.element.style.top = `${obs.y}px`;
+                
+                if (!obs.hit) {
+                    const obsRect = obs.element.getBoundingClientRect();
+                    
+                    // Simple collision detection
+                    if (obsRect.bottom > carRect.top && 
+                        obsRect.top < carRect.bottom &&
+                        obsRect.right > carRect.left && 
+                        obsRect.left < carRect.right) {
+                            
+                        // Hit deer!
+                        obs.hit = true;
+                        score += 100;
+                        hits++;
+                        updateScoreDisplay();
+                        
+                        // Visual effect
+                        obs.element.style.transform = 'scale(0) rotate(180deg)';
+                        obs.element.style.opacity = '0';
+                        setTimeout(() => {
+                            if (obs.element.parentNode) {
+                                obs.element.parentNode.removeChild(obs.element);
+                            }
+                        }, 200);
+                        
+                    } else if (obsRect.top > carRect.bottom) {
+                        // Missed deer!
+                        obs.hit = true; // Mark as hit to not count multiple times
+                        lives--;
+                        updateLivesDisplay();
+                        
+                        // Shake effect
+                        document.body.classList.add('shake');
+                        setTimeout(() => document.body.classList.remove('shake'), 500);
+                        
+                        if (lives <= 0) {
+                            gameOver();
+                        }
+                    }
+                }
+                
+                // Cleanup
+                if (obs.y > gameAreaHeight + 100) {
+                    if (obs.element.parentNode) {
+                        obs.element.parentNode.removeChild(obs.element);
+                    }
+                    obstacles.splice(i, 1);
+                }
+            }
+        }
+        
+        function updateScoreDisplay() {
+            scoreDisplay.innerText = score.toString().padStart(5, '0');
+        }
+        
+        function updateLivesDisplay() {
+            lifePips.forEach((pip, index) => {
+                if (index < lives) {
+                    pip.style.opacity = '1';
+                } else {
+                    pip.style.opacity = '0.2';
+                }
+            });
+        }
+        
+        function gameOver() {
+            isGameOver = true;
+            clearInterval(gameLoop);
+            document.getElementById('final-score').innerText = score.toString().padStart(5, '0');
+            document.getElementById('final-hits').innerText = hits;
+            
+            setTimeout(() => {
+                const overlay = document.getElementById('game-over-overlay');
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+            }, 500);
+        }
+
+        // Start game on load
+        window.onload = initGame;
+    </script>
+</body></html>

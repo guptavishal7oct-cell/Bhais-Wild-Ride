@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bhai's Wild Ride - Gameplay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#313030",
+                      "surface-container-low": "#1a1c1c",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "on-primary-fixed-variant": "#930100",
+                      "primary-container": "#ff5540",
+                      "on-error-container": "#ffdad6",
+                      "primary-fixed": "#ffdad4",
+                      "outline-variant": "#603e39",
+                      "secondary-container": "#ffdb3c",
+                      "on-secondary-container": "#725f00",
+                      "surface-container-high": "#282a2b",
+                      "on-primary": "#690100",
+                      "inverse-primary": "#c00100",
+                      "surface-bright": "#38393a",
+                      "tertiary-container": "#929090",
+                      "on-tertiary-fixed-variant": "#474746",
+                      "secondary-fixed": "#ffe16d",
+                      "surface-container-highest": "#333535",
+                      "inverse-surface": "#e2e2e2",
+                      "background": "#121414",
+                      "secondary-fixed-dim": "#e9c400",
+                      "inverse-on-surface": "#2f3131",
+                      "surface-tint": "#ffb4a8",
+                      "error-container": "#93000a",
+                      "secondary": "#fff9ef",
+                      "on-primary-container": "#5c0000",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "on-secondary": "#3a3000",
+                      "on-primary-fixed": "#410000",
+                      "primary-fixed-dim": "#ffb4a8",
+                      "on-surface": "#e2e2e2",
+                      "tertiary": "#c8c6c5",
+                      "on-secondary-fixed-variant": "#544600",
+                      "outline": "#b18780",
+                      "surface-container-lowest": "#0c0f0f",
+                      "on-background": "#e2e2e2",
+                      "primary": "#ffb4a8",
+                      "on-secondary-fixed": "#221b00",
+                      "surface-container": "#1e2020",
+                      "surface-dim": "#121414",
+                      "on-surface-variant": "#ebbbb4",
+                      "surface": "#121414",
+                      "surface-variant": "#333535",
+                      "on-error": "#690005",
+                      "on-tertiary-container": "#2a2a2a",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#e5e2e1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "1.5rem",
+                      "stack-md": "1rem",
+                      "stack-sm": "0.5rem",
+                      "stack-lg": "2rem",
+                      "edge-margin": "clamp(1rem, 5vw, 4rem)",
+                      "stack-xs": "0.25rem"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Archivo Narrow"
+                      ],
+                      "subheading": [
+                              "Space Grotesk"
+                      ],
+                      "label-bold": [
+                              "Space Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Anton"
+                      ],
+                      "headline-lg-mobile": [
+                              "Anton"
+                      ],
+                      "body-lg": [
+                              "Archivo Narrow"
+                      ],
+                      "display-hero": [
+                              "Anton"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "subheading": [
+                              "20px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-bold": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "26px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-hero": [
+                              "96px",
+                              {
+                                      "lineHeight": "90px",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .parallax-bg {
+            background-repeat: repeat-y;
+            animation: scrollBackground 2s linear infinite;
+            background-size: cover;
+            background-position: center bottom;
+        }
+
+        @keyframes scrollBackground {
+            from { background-position: center 0; }
+            to { background-position: center 100%; }
+        }
+
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        .hud-shadow {
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.8), -1px -1px 0 rgba(0,0,0,0.8), 1px -1px 0 rgba(0,0,0,0.8), -1px 1px 0 rgba(0,0,0,0.8), 1px 1px 0 rgba(0,0,0,0.8);
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-lg h-screen w-screen overflow-hidden flex flex-col relative select-none touch-none">
+<!-- Top Navigation / HUD (Predicted Component Integration) -->
+<header class="bg-background/80 dark:bg-background/80 font-headline-lg-mobile text-headline-lg-mobile uppercase text-primary drop-shadow-[2px_2px_0px_#ffdb3c] fixed top-0 w-full z-50 border-b-2 border-primary shadow-[4px_4px_0px_0px_rgba(255,180,168,0.5)] flex justify-between items-center px-gutter py-stack-sm w-full">
+<button aria-label="Menu" class="text-on-surface-variant hover:scale-105 hover:brightness-110 transition-all active:scale-95 duration-75 p-2" onclick="toggleOverlay('menu-overlay')">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary drop-shadow-[2px_2px_0px_#ffdb3c]">BHAI'S WILD RIDE</h1>
+<button aria-label="Settings" class="text-on-surface-variant hover:scale-105 hover:brightness-110 transition-all active:scale-95 duration-75 p-2" onclick="toggleOverlay('settings-overlay')">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<!-- Game Canvas -->
+<main class="flex-grow relative w-full h-full overflow-hidden flex justify-center items-center">
+<!-- Parallax Background -->
+<div class="absolute inset-0 w-full h-full parallax-bg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMo9Yxn2xLD2o_LTvjv2aS_1Jli0js3dB37w6gqg1oIJP4MZp_7N9XA-xlP8-haWPmUVupStkQm834TtHOTVxW3MiLiPX6KuVvXW-LnnywynZYzaXxD1jrGnOz-06y_413VY9QnssQmQR9Br_2r--8WJ3pQi9S7Qu8TBiOiE7Su6viy72YeEtoxQ6gqyRwyJgAU_N6-H75oCFe5jtFTvVAUIrNzQ0Opec3TxatCojiU5xUB_XXarxAiQ'); opacity: 0.8;"></div>
+<!-- Game HUD overlay -->
+<div class="absolute top-[80px] left-0 w-full px-gutter flex justify-between items-start z-40 pointer-events-none">
+<!-- Life Bar -->
+<div class="flex flex-col gap-2">
+<span class="font-subheading text-subheading text-secondary-container uppercase hud-shadow tracking-wider">LIVES</span>
+<div class="flex gap-1" id="life-container">
+<!-- Lives populated by JS -->
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg]"></div>
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg]"></div>
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg]"></div>
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg]"></div>
+<div class="w-8 h-4 bg-primary-container border border-secondary-container shadow-[0_0_10px_rgba(255,85,64,0.8)] skew-x-[-20deg]"></div>
+</div>
+</div>
+<!-- Score -->
+<div class="flex flex-col items-end gap-1">
+<span class="font-subheading text-subheading text-secondary-container uppercase hud-shadow tracking-wider">SCORE</span>
+<span class="font-display-hero text-[64px] text-secondary-container drop-shadow-[4px_4px_0px_#ff5540] leading-none" id="score-display">00000</span>
+</div>
+</div>
+<!-- Missed Deers Alert -->
+<div class="absolute top-[160px] left-1/2 transform -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-300" id="miss-alert">
+<div class="bg-surface-container-high/90 border-2 border-primary-container px-4 py-2 rounded-lg flex items-center gap-2 shadow-[0_0_20px_rgba(255,85,64,0.5)]">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-label-bold text-label-bold text-primary-container uppercase">DEERS MISSED: <span id="miss-count">0</span>/5</span>
+</div>
+</div>
+<!-- Game Area constraints -->
+<div class="relative w-full max-w-[600px] h-full" id="game-area">
+<!-- Obstacles (Generated via JS in actual game, static representation here) -->
+<img alt="Deer Obstacle" class="absolute w-24 h-24 object-contain transition-transform duration-100 top-[20%] left-[30%]" id="obstacle-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATPiKSoaDfWVupACiKXgXZd62K4_nHXWxYXYkLJa0VlxMUDEjkyjUpjSLATwzL1hoWVNX8O6ffph9lLK3TA_syNA-bI8-QLzrjzLiyB1VxYOPaZ5T2N4aLxNxPop21chYBvmuJH_IAyg0ZoXMHJUoE1kaTDdR3sA0y2laNL839X1ZqVpWKjVn2wzxuZCBs9b2wq2QxCA-X2KFr1w6Cjvtaxl7B_RUwfAsx6sQrZ7yy7keXSBn3_EO5AQ" style="filter: drop-shadow(0px 10px 10px rgba(0,0,0,0.8)); transform: scale(0.6);"/>
+<img alt="Deer Obstacle" class="absolute w-24 h-24 object-contain transition-transform duration-100 top-[50%] left-[70%]" id="obstacle-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATPiKSoaDfWVupACiKXgXZd62K4_nHXWxYXYkLJa0VlxMUDEjkyjUpjSLATwzL1hoWVNX8O6ffph9lLK3TA_syNA-bI8-QLzrjzLiyB1VxYOPaZ5T2N4aLxNxPop21chYBvmuJH_IAyg0ZoXMHJUoE1kaTDdR3sA0y2laNL839X1ZqVpWKjVn2wzxuZCBs9b2wq2QxCA-X2KFr1w6Cjvtaxl7B_RUwfAsx6sQrZ7yy7keXSBn3_EO5AQ" style="filter: drop-shadow(0px 10px 10px rgba(0,0,0,0.8)); transform: scale(0.8);"/>
+<!-- Hero Car -->
+<div class="absolute bottom-[20px] left-1/2 transform -translate-x-1/2 w-48 h-48 transition-all duration-100 ease-out z-30" id="hero-car">
+<img alt="Hero Car" class="w-full h-full object-contain filter drop-shadow-[0_15px_15px_rgba(0,0,0,0.9)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeSW85TGgtmqwnd8zOf4iYsMKIXu3RUDPhgrlejj4JK2K1w3kPjSMhb53THSUaw-0ylwmhsi9YZcJc4sqTpYwLcHT-u6X_U3dnHg6AjF6-H6ymBkrch_gJNw9SCbAZ9NLPyOGMj41KHOXElUSfqljflc7pNC4rOYpjrY4V19NBrrvrN5tuuR5PwEGRRxKHIyZQDcBoAJmpHxvEu-ifH2FXMhL-eKeacO_MEDWCAPNwxL8skDNMgBVrxQ"/>
+<!-- Headlight glow effect -->
+<div class="absolute -top-10 left-1/2 transform -translate-x-1/2 w-[200%] h-32 bg-gradient-to-t from-secondary-fixed-dim/40 to-transparent opacity-60 rounded-full blur-md mix-blend-screen pointer-events-none"></div>
+</div>
+</div>
+<!-- Controls (Mobile/Touch Overlay) -->
+<div class="absolute bottom-0 left-0 w-full h-1/2 flex z-40">
+<div class="w-1/2 h-full opacity-0 hover:opacity-10 flex items-end justify-start p-8" id="btn-left">
+<div class="w-32 h-32 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-background">arrow_left</span>
+</div>
+</div>
+<div class="w-1/2 h-full opacity-0 hover:opacity-10 flex items-end justify-end p-8" id="btn-right">
+<div class="w-32 h-32 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-background">arrow_right</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Game Over Overlay -->
+<div class="fixed inset-0 bg-background/95 z-[100] hidden flex-col items-center justify-center p-gutter backdrop-blur-sm" id="game-over-overlay">
+<h2 class="font-display-hero text-[80px] md:text-display-hero text-primary-container text-center uppercase tracking-tighter drop-shadow-[0_0_20px_rgba(255,85,64,0.8)] mb-4">GAME OVER</h2>
+<p class="font-subheading text-subheading text-on-surface-variant mb-8 text-center uppercase">YOU MISSED TOO MANY TARGETS</p>
+<div class="bg-surface-container-high border-2 border-outline-variant p-6 rounded-lg w-full max-w-sm mb-8 shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+<div class="flex justify-between items-center border-b border-surface-variant pb-4 mb-4">
+<span class="font-label-bold text-label-bold text-tertiary-fixed-dim uppercase">FINAL SCORE</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-secondary-container">12450</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-bold text-label-bold text-tertiary-fixed-dim uppercase">HITS</span>
+<span class="font-subheading text-subheading text-primary-container">42</span>
+</div>
+</div>
+<button class="bg-primary-container border-2 border-secondary-container text-on-primary-container font-headline-lg-mobile text-headline-lg-mobile uppercase px-12 py-4 skew-x-[-12deg] shadow-[8px_8px_0px_0px_#ffdb3c] hover:translate-y-1 hover:shadow-[4px_4px_0px_0px_#ffdb3c] transition-all active:translate-y-2 active:shadow-none" onclick="restartGame()">
+<div class="skew-x-[12deg] flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">replay</span>
+                RIDE AGAIN
+            </div>
+</button>
+</div>
+<!-- Menu Overlay -->
+<div class="fixed inset-0 bg-background/90 z-[70] hidden flex-col items-center justify-center backdrop-blur-md" id="menu-overlay">
+<div class="bg-surface-container-high border-4 border-primary-container p-8 shadow-[0_0_40px_rgba(255,85,64,0.3)] max-w-md w-full mx-gutter">
+<h2 class="font-headline-lg text-headline-lg text-primary text-center uppercase mb-8 border-b-2 border-outline-variant pb-4">PAUSED</h2>
+<div class="flex flex-col gap-4">
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-subheading text-subheading uppercase py-4 hover:bg-primary-container hover:text-on-primary-container transition-colors" onclick="toggleOverlay('menu-overlay')">RESUME</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-subheading text-subheading uppercase py-4 hover:bg-primary-container hover:text-on-primary-container transition-colors" onclick="restartGame()">RESTART</button>
+<button class="bg-surface-container-lowest border border-outline-variant text-on-surface font-subheading text-subheading uppercase py-4 hover:bg-primary-container hover:text-on-primary-container transition-colors">QUIT TO GARAGE</button>
+</div>
+</div>
+</div>
+<!-- Basic Interaction Logic -->
+<script>
+        function toggleOverlay(id) {
+            const overlay = document.getElementById(id);
+            if (overlay.classList.contains('hidden')) {
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+            } else {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+            }
+        }
+
+        function restartGame() {
+            document.getElementById('game-over-overlay').classList.add('hidden');
+            document.getElementById('game-over-overlay').classList.remove('flex');
+            document.getElementById('menu-overlay').classList.add('hidden');
+            document.getElementById('menu-overlay').classList.remove('flex');
+            document.getElementById('score-display').innerText = '00000';
+            document.getElementById('miss-count').innerText = '0';
+        }
+
+        // Simple steering visual feedback
+        const car = document.getElementById('hero-car');
+        let carPos = 50; // percentage
+
+        document.getElementById('btn-left').addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if(carPos > 10) carPos -= 20;
+            updateCarPos();
+        });
+        
+        document.getElementById('btn-right').addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if(carPos < 90) carPos += 20;
+            updateCarPos();
+        });
+
+        // Mouse controls for desktop testing
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowLeft' && carPos > 10) {
+                carPos -= 5;
+                updateCarPos();
+                car.style.transform = `translateX(-50%) rotate(-5deg)`;
+            }
+            if(e.key === 'ArrowRight' && carPos < 90) {
+                carPos += 5;
+                updateCarPos();
+                car.style.transform = `translateX(-50%) rotate(5deg)`;
+            }
+        });
+
+        document.addEventListener('keyup', () => {
+             car.style.transform = `translateX(-50%) rotate(0deg)`;
+        });
+
+        function updateCarPos() {
+            car.style.left = `${carPos}%`;
+        }
+    </script>
+</body></html>
